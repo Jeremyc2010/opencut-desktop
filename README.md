@@ -3,6 +3,9 @@
 > **Windows app:** download `OpenCut-<version>-portable.exe` (single file, nothing
 > to install) or `OpenCut-Setup-<version>.exe` from the [Releases](../../releases) page.
 > To build it yourself, see [`desktop/README.md`](desktop/README.md).
+>
+> Built on the open-source [OpenCut classic](https://github.com/OpenCut-app/opencut-classic)
+> editor (archived upstream), wrapped for Windows.
 
 This is the original OpenCut codebase. It's archived and no longer maintained.
 
