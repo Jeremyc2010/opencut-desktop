@@ -1,5 +1,9 @@
 # OpenCut (Legacy)
 
+> **Windows app:** download `OpenCut-<version>-portable.exe` (single file, nothing
+> to install) or `OpenCut-Setup-<version>.exe` from the [Releases](/releases) page.
+> To build it yourself, see [`desktop/README.md`](desktop/README.md).
+
 This is the original OpenCut codebase. It's archived and no longer maintained.
 
 The rewrite is happening at [opencut-app/opencut](https://github.com/opencut-app/opencut).

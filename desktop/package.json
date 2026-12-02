@@ -1,0 +1,19 @@
+{
+  "name": "opencut-desktop",
+  "productName": "OpenCut",
+  "version": "1.0.0",
+  "description": "OpenCut video editor, packaged as a Windows desktop app",
+  "author": "OpenCut contributors",
+  "license": "MIT",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build": "node scripts/package.cjs"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "rcedit": "^5.0.2"
+  }
+}

@@ -3,6 +3,16 @@ import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { checkRateLimit } from "@/auth/rate-limit";
 
+// Local, self-hosted and desktop builds ship placeholder credentials. In that
+// case the Sounds panel should come up empty instead of erroring.
+function isFreesoundConfigured() {
+	const { FREESOUND_API_KEY, FREESOUND_CLIENT_ID } = webEnv;
+
+	return [FREESOUND_API_KEY, FREESOUND_CLIENT_ID].every(
+		(value) => Boolean(value) && !/placeholder|your_/i.test(value),
+	);
+}
+
 const searchParamsSchema = z.object({
 	q: z.string().max(500, "Query too long").optional(),
 	type: z.enum(["songs", "effects"]).optional(),
@@ -194,6 +204,21 @@ export async function GET(request: NextRequest) {
 				},
 				{ status: 501 },
 			);
+		}
+
+		if (!isFreesoundConfigured()) {
+			return NextResponse.json({
+				count: 0,
+				next: null,
+				previous: null,
+				results: [],
+				query: query || "",
+				type: type || "effects",
+				page,
+				pageSize,
+				sort,
+				minRating: min_rating,
+			});
 		}
 
 		const baseUrl = "https://freesound.org/apiv2/search/text/";

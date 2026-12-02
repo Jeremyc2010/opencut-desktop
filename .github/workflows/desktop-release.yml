@@ -1,0 +1,57 @@
+name: Desktop build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Build Windows app
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      # The repo's bunfig.toml sets linker = "hoisted": Next's standalone
+      # output traces real files and cannot resolve Bun's isolated layout.
+      - name: Install web dependencies
+        run: bun install
+
+      - name: Install desktop dependencies
+        working-directory: desktop
+        run: bun install
+
+      # Tag v1.2.3 ships files named OpenCut-1.2.3-*.exe, not the hard-coded
+      # package.json version.
+      - name: Set version from tag
+        if: startsWith(github.ref, 'refs/tags/')
+        working-directory: desktop
+        shell: bash
+        run: |
+          node -e "const fs=require('fs');const p=require('./package.json');p.version=process.env.GITHUB_REF_NAME.replace(/^v/,'');fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n')"
+
+      - name: Build web app and package desktop
+        working-directory: desktop
+        run: node scripts/package.cjs
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: opencut-windows
+          path: desktop/release/*.exe
+          if-no-files-found: error
+
+      - name: Attach installers to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: desktop/release/*.exe

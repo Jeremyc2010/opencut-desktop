@@ -1,0 +1,6 @@
+[install]
+# Next's `output: "standalone"` traces real files. Bun's default isolated
+# linker keeps packages in node_modules/.bun behind absolute symlinks, which
+# the standalone output cannot resolve once copied elsewhere. Hoisted keeps a
+# flat tree that traces correctly.
+linker = "hoisted"

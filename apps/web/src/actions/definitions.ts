@@ -1,5 +1,5 @@
 import type { ShortcutKey } from "@/actions/keybinding";
-import type { TActionWithOptionalArgs } from "./types";
+import type { TActionWithArgs, TActionWithOptionalArgs } from "./types";
 
 export type TActionCategory =
 	| "playback"
@@ -151,6 +151,18 @@ export const ACTIONS = {
 } as const satisfies Record<string, TActionBaseDefinition>;
 
 export type TAction = keyof typeof ACTIONS;
+
+const ACTIONS_WITH_REQUIRED_ARGS: ReadonlySet<TAction> =
+	new Set<TActionWithArgs>(["remove-media-asset", "remove-media-assets"]);
+
+// eslint-disable-next-line opencut/prefer-object-params -- type guards require a positional parameter.
+export function isActionWithOptionalArgs(
+	value: string,
+): value is TActionWithOptionalArgs {
+	if (!Object.hasOwn(ACTIONS, value)) return false;
+
+	return !ACTIONS_WITH_REQUIRED_ARGS.has(value as TAction);
+}
 
 const ACTION_DEFAULT_SHORTCUTS = [
 	["toggle-play", ["space", "k"]],

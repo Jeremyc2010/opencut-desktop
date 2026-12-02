@@ -1,0 +1,52 @@
+appId: app.opencut.desktop
+productName: OpenCut
+copyright: OpenCut contributors
+
+directories:
+  output: release
+
+# The Next server reads files from disk at runtime, so it must not be packed
+# into an asar archive.
+asar: false
+
+# electron-builder drops nested node_modules from `files` globs, which strips
+# the Next runtime. extraResources copies the staged server verbatim.
+extraResources:
+  - from: server
+    to: server
+    filter:
+      - "**/*"
+
+files:
+  - main.cjs
+  - env.cjs
+  - desktop.env
+  - package.json
+  - icon.ico
+
+win:
+  icon: icon.ico
+  # Signing and icon-resource editing pull winCodeSign, whose archive contains
+  # macOS symlinks that cannot be extracted without Developer Mode or admin.
+  # Unsigned builds are fine for a GitHub release.
+  signAndEditExecutable: false
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  # One-click avoids the assisted installer's silent-mode hang on some
+  # machines; it installs to %LOCALAPPDATA%\Programs\opencut-desktop.
+  oneClick: true
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: OpenCut
+  artifactName: OpenCut-Setup-${version}.${ext}
+
+portable:
+  artifactName: OpenCut-${version}-portable.${ext}
