@@ -18,7 +18,8 @@ show "Windows protected your PC" the first time - choose **More info** ->
 **Run anyway**.
 
 Projects are stored on your machine in `%APPDATA%\OpenCut` and are never
-uploaded. Uninstalling leaves them in place.
+uploaded. Uninstall from Settings -> Apps (it asks you to confirm); your
+projects stay in place.
 
 ## How it works
 
@@ -80,3 +81,7 @@ self-contained, so that is the whole publishing step.
 This wraps the archived `opencut-classic` codebase. Accounts, cloud sync and
 stock sound search need Postgres, Redis and API keys, so they are inactive in
 the desktop build; local editing and export work normally.
+
+If your system sets a global `NODE_OPTIONS` environment variable, Electron may
+refuse to launch the app. Start it once without that variable set, or remove it
+from your environment.
